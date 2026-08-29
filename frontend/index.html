@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALLIM — Your Day. Your Tasks. Your Time.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- LEFT: Brand hero -->
+  <div class="auth-hero">
+    <div class="auth-hero__top">
+      <div class="brand"><span class="brand-dot"></span>ALLIM</div>
+      <div class="auth-hero__tagline">Your Day. Your Tasks. Your Time.</div>
+    </div>
+
+    <div class="orbit-wrap" aria-hidden="true">
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r3"></div>
+      <div class="orbit-ring r4"></div>
+      <div class="orbit-node n1"></div>
+      <div class="orbit-node n2"></div>
+    </div>
+
+    <div class="auth-hero__copy">
+      <h1>Never miss a moment that matters.</h1>
+      <p>Allim keeps your day organized — set reminders, track what's done, and stay ahead of your schedule, all in one clean dashboard.</p>
+    </div>
+
+    <div class="auth-hero__foot">© 2026 Allim · BTech Final Year Project</div>
+  </div>
+
+  <!-- RIGHT: Auth form -->
+  <div class="auth-panel">
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="showTab('login')">Login</button>
+        <button class="auth-tab" id="tabSignup" onclick="showTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="globalBanner" class="banner"></div>
+
+      <!-- LOGIN FORM -->
+      <form class="auth-form active" id="loginForm">
+        <h2>Welcome back</h2>
+        <div class="subtext">Log in to see your reminders</div>
+
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+          <div class="field-error" id="loginEmailError"></div>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+          <div class="field-error" id="loginPasswordError"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginBtn">Login</button>
+
+        <div class="switch-line">Don't have an account? <button type="button" onclick="showTab('signup')">Sign Up</button></div>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form class="auth-form" id="signupForm">
+        <h2>Create your account</h2>
+        <div class="subtext">Start organizing your day with Allim</div>
+
+        <div class="field">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="Jane Doe" autocomplete="name">
+          <div class="field-error" id="signupNameError"></div>
+        </div>
+
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+          <div class="field-error" id="signupEmailError"></div>
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="At least 6 characters" autocomplete="new-password">
+          <div class="field-error" id="signupPasswordError"></div>
+        </div>
+
+        <div class="field">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" placeholder="Re-enter your password" autocomplete="new-password">
+          <div class="field-error" id="signupConfirmPasswordError"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="signupBtn">Create Account</button>
+
+        <div class="switch-line">Already have an account? <button type="button" onclick="showTab('login')">Login</button></div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

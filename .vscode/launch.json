@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-DailyReminderApplication<daily-reminder>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.allim.reminder.DailyReminderApplication",
+            "projectName": "daily-reminder",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

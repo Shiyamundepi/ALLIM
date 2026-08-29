@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ALLIM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash-body">
+
+<!-- HEADER -->
+<header class="dash-header">
+  <div class="brand"><span class="brand-dot"></span>ALLIM</div>
+  <div class="dash-user">
+    <div class="avatar" id="userAvatar">?</div>
+    <div class="dash-user__info">
+      <div class="name" id="userName">—</div>
+      <div class="email" id="userEmail">—</div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="dash-main">
+
+  <!-- WELCOME -->
+  <section class="welcome-card">
+    <div>
+      <h1 id="welcomeMsg">Hello!</h1>
+      <div class="sub" id="welcomeDate">—</div>
+    </div>
+    <div class="clock">
+      <div class="time" id="liveClock">--:--:--</div>
+      <div class="date">Local time</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-grid">
+    <div class="stat-card total">
+      <div class="stat-icon">📋</div>
+      <div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Reminders</div>
+      </div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-icon">⏳</div>
+      <div>
+        <div class="stat-value" id="statPending">0</div>
+        <div class="stat-label">Pending Tasks</div>
+      </div>
+    </div>
+    <div class="stat-card completed">
+      <div class="stat-icon">✅</div>
+      <div>
+        <div class="stat-value" id="statCompleted">0</div>
+        <div class="stat-label">Completed Tasks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD REMINDER -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Add a Reminder</h2>
+    </div>
+    <form id="addForm">
+      <div class="add-form-grid">
+        <div class="field">
+          <label for="addTitle">Task Title</label>
+          <input type="text" id="addTitle" placeholder="e.g. Submit assignment">
+          <div class="field-error" id="addTitleError"></div>
+        </div>
+        <div class="field">
+          <label for="addDate">Date</label>
+          <input type="date" id="addDate">
+          <div class="field-error" id="addDateError"></div>
+        </div>
+        <div class="field">
+          <label for="addTime">Time</label>
+          <input type="time" id="addTime">
+          <div class="field-error" id="addTimeError"></div>
+        </div>
+        <div class="field full">
+          <label for="addDescription">Description (optional)</label>
+          <textarea id="addDescription" placeholder="Add any notes for this reminder..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary" id="addBtn" style="margin-top:16px;">+ Add Reminder</button>
+    </form>
+  </section>
+
+  <!-- REMINDER LIST -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Your Reminders</h2>
+      <div class="list-controls">
+        <select id="filterSelect" onchange="renderReminders()">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </div>
+    <div id="reminderListWrap">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        Loading your reminders...
+      </div>
+      <div class="reminder-list" id="reminderList" style="display:none;"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="icon">🗒️</div>
+        <p>No reminders here yet. Add your first one above!</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <h2>Edit Reminder</h2>
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <div class="field" style="margin-bottom:14px;">
+        <label for="editTitle">Task Title</label>
+        <input type="text" id="editTitle">
+        <div class="field-error" id="editTitleError"></div>
+      </div>
+      <div class="add-form-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="field">
+          <label for="editDate">Date</label>
+          <input type="date" id="editDate">
+        </div>
+        <div class="field">
+          <label for="editTime">Time</label>
+          <input type="time" id="editTime">
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label for="editDescription">Description</label>
+        <textarea id="editDescription"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box confirm-box">
+    <h2>Delete this reminder?</h2>
+    <p>This action cannot be undone.</p>
+    <div class="r-title-preview" id="confirmTitlePreview"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+      <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
